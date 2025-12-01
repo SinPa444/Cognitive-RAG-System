@@ -55,6 +55,7 @@ The codebase is modular and decoupled for scalability:
 | `rss_ingestor.py` | **The Scout.** Fetches external knowledge from the web and vectorizes it. |
 | `vector_store_manager.py` | **The Librarian.** Handles ETL (Extract, Transform, Load) for documents. |
 | `interactive_session.py` | **The Interface.** A rich CLI for managing datasets and chatting. |
+| **`config.py`** | **The Controls.** Central configuration for paths, model names, and hyperparameters (Temperature, Top_K, etc.). |
 
 ---
 
