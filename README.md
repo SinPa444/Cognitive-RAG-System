@@ -7,7 +7,6 @@
 ![LangChain](https://img.shields.io/badge/LangChain-v0.2-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Ollama-Local_LLM-000000?style=for-the-badge&logo=ollama&logoColor=white)
 ![FAISS](https://img.shields.io/badge/Vector_DB-FAISS-F2C811?style=for-the-badge&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 **A production-grade Retrieval-Augmented Generation (RAG) system designed for persistent context, autonomous learning, and multi-user isolation.**
 
@@ -49,16 +48,38 @@ Optimized for **Persian (Farsi)** and English, running locally with **Ollama** (
 
 The codebase is modular and decoupled for scalability:
 
-```mermaid
-graph TD;
-    User-->InteractiveCLI;
-    InteractiveCLI-->RAGSystem;
-    RAGSystem-->MemoryManager;
-    RAGSystem-->VectorStoreManager;
-    RSSIngestor-->VectorStoreManager;
-    
-    MemoryManager-->ShortTerm[RAM Deque];
-    MemoryManager-->LongTerm[FAISS Index];
-    
-    VectorStoreManager-->Datasets[CSV Files];
-    VectorStoreManager-->Embeddings[Tooka-SBERT];
+| Module | Functionality |
+| :--- | :--- |
+| `rag_system.py` | **The Brain.** Orchestrates the LCEL chains and merges context from Documents and Memory. |
+| `memory_manager.py` | **The Hippocampus.** Decides what to remember and what to forget. Handles storage logic. |
+| `rss_ingestor.py` | **The Scout.** Fetches external knowledge from the web and vectorizes it. |
+| `vector_store_manager.py` | **The Librarian.** Handles ETL (Extract, Transform, Load) for documents. |
+| `interactive_session.py` | **The Interface.** A rich CLI for managing datasets and chatting. |
+
+---
+
+## ⚡ Powered By & Credits
+
+This project stands on the shoulders of giants. We utilize state-of-the-art open-source models, specifically optimized for Persian/English capability.
+
+| Component | Tool / Model | Description & Link |
+| :--- | :--- | :--- |
+| **LLM Runtime** | **Ollama** | Runs the large language models locally. [Visit Ollama](https://ollama.com/) |
+| **LLM Model** | **Dorna v2** | A powerful Persian-English LLM by **PartAI**. [HuggingFace Link](https://huggingface.co/PartAI/Dorna-Llama3-8B-Instruct) |
+| **Embeddings** | **Tooka SBERT** | Sentence Embeddings optimized for semantic search in Persian. [HuggingFace Link](https://huggingface.co/PartAI/Tooka-SBERT-v1) |
+| **Vector DB** | **FAISS** | Facebook AI Similarity Search for dense vector clustering. [GitHub Link](https://github.com/facebookresearch/faiss) |
+| **Orchestrator** | **LangChain** | The framework for chaining LLM components. [Documentation](https://python.langchain.com/docs/get_started/introduction) |
+
+---
+
+## 🛠️ Installation & Setup
+
+### 1. System Requirements
+*   Python 3.10+
+*   **Ollama** installed and running in the background.
+*   (Optional) NVIDIA GPU for faster embedding/inference.
+
+### 2. Clone Repository
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+cd YOUR_REPO_NAME
