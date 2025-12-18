@@ -67,7 +67,7 @@ This project stands on the shoulders of giants. We utilize state-of-the-art open
 | :--- | :--- | :--- |
 | **LLM Runtime** | **Ollama** | Runs the large language models locally. [Visit Ollama](https://ollama.com/) |
 | **LLM Model** | **Dorna v2** | A powerful Persian-English LLM by **PartAI**. [HuggingFace Link](https://huggingface.co/PartAI/Dorna-Llama3-8B-Instruct) |
-| **Embeddings** | **Tooka SBERT** | Sentence Embeddings optimized for semantic search in Persian. [HuggingFace Link](https://huggingface.co/PartAI/Tooka-SBERT-v1) |
+| **Embeddings** | **Tooka SBERT** | Sentence Embeddings optimized for semantic search in Persian. [HuggingFace Link](https://huggingface.co/PartAI/Tooka-SBERT-V2-Small) |
 | **Vector DB** | **FAISS** | Facebook AI Similarity Search for dense vector clustering. [GitHub Link](https://github.com/facebookresearch/faiss) |
 | **Orchestrator** | **LangChain** | The framework for chaining LLM components. [Documentation](https://python.langchain.com/docs/get_started/introduction) |
 
