@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Build/package output
+build/
+dist/
+*.egg-info/
+
+# Local configuration, secrets, and persisted user data
+.env
+.env.*
+!.env.example
+data/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+chroma/
+uploads/
+
+# IDE and operating system noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/

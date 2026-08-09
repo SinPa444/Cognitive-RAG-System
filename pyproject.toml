@@ -1,0 +1,118 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cognitive-rag"
+version = "1.0.0"
+description = "Production-oriented, document-grounded RAG chat with native LangChain memory and multi-provider models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "SinPa444" }]
+keywords = ["rag", "langchain", "fastapi", "ollama", "document-chat", "persian"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Framework :: FastAPI",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+  "python-multipart>=0.0.9",
+  "pydantic>=2.8,<3.0",
+  "pydantic-settings>=2.6,<3.0",
+  "typer>=0.12,<1.0",
+  "rich>=13.7,<15.0",
+  # Keep the LCEL/memory APIs on the supported 0.3 line. The v1 migration is
+  # intentionally explicit rather than silently accepting a breaking major update.
+  "langchain>=0.3.27,<1.0",
+  "langchain-core>=0.3.78,<1.0",
+  "langchain-community>=0.3.27,<0.4",
+  "langchain-text-splitters>=0.3.11,<0.4",
+  "sqlalchemy>=2.0,<3.0",
+  "defusedxml>=0.7,<1.0",
+]
+
+[project.optional-dependencies]
+vector = [
+  "langchain-chroma>=0.2.6,<0.3",
+  "chromadb>=1.0.20,<2.0",
+]
+documents = [
+  "pypdf>=5.0,<7.0",
+  "python-docx>=1.1,<2.0",
+  "python-pptx>=1.0,<2.0",
+  "pandas>=2.2,<3.0",
+  "openpyxl>=3.1,<4.0",
+  "pyxlsb>=1.0,<2.0",
+  "odfpy>=1.4,<2.0",
+  "beautifulsoup4>=4.12,<5.0",
+  "charset-normalizer>=3.3,<4.0",
+  "PyYAML>=6.0,<7.0",
+]
+rss = [
+  "feedparser>=6.0,<7.0",
+  "httpx>=0.27,<1.0",
+  "beautifulsoup4>=4.12,<5.0",
+  "APScheduler>=3.10,<4.0",
+]
+ollama = ["langchain-ollama>=0.3.10,<0.4"]
+openai = ["langchain-openai>=0.3.35,<0.4"]
+anthropic = ["langchain-anthropic>=0.3.22,<0.4"]
+google = ["langchain-google-genai>=2.1.12,<3.0"]
+groq = ["langchain-groq>=0.3.8,<0.4"]
+mistral = ["langchain-mistralai>=0.2.12,<0.3"]
+local-hf = [
+  "langchain-huggingface>=0.3.1,<0.4",
+  "sentence-transformers>=3.0,<6.0",
+  "transformers>=4.45,<6.0",
+  "accelerate>=0.34,<2.0",
+  "torch>=2.2",
+]
+unstructured = ["unstructured[all-docs]>=0.16,<1.0"]
+all-providers = [
+  "langchain-ollama>=0.3.10,<0.4",
+  "langchain-openai>=0.3.35,<0.4",
+  "langchain-anthropic>=0.3.22,<0.4",
+  "langchain-google-genai>=2.1.12,<3.0",
+  "langchain-groq>=0.3.8,<0.4",
+  "langchain-mistralai>=0.2.12,<0.3",
+]
+dev = [
+  "pytest>=8.3,<9.0",
+  "pytest-asyncio>=0.24,<1.0",
+  "httpx>=0.27,<1.0",
+  "ruff>=0.8,<1.0",
+]
+
+[project.scripts]
+cognitive-rag = "cognitive_rag.cli:app"
+
+[project.urls]
+Repository = "https://github.com/SinPa444/Cognitive-RAG-System"
+Issues = "https://github.com/SinPa444/Cognitive-RAG-System/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cognitive_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cognitive_rag"]

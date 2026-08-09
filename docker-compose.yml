@@ -1,0 +1,35 @@
+services:
+  rag-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      COGNITIVE_RAG_ENVIRONMENT: production
+      COGNITIVE_RAG_DATA_DIR: /app/data
+      COGNITIVE_RAG_LLM_PROVIDER: ollama
+      COGNITIVE_RAG_LLM_MODEL: qwen2.5:7b-instruct
+      COGNITIVE_RAG_OLLAMA_BASE_URL: http://ollama:11434
+      # Avoid downloading a Transformers embedding model inside the API image.
+      COGNITIVE_RAG_EMBEDDING_PROVIDER: ollama
+      COGNITIVE_RAG_EMBEDDING_MODEL: nomic-embed-text
+      COGNITIVE_RAG_REQUIRE_USER_ID: "true"
+      # Set this in your deployment shell or compose override; do not commit it.
+      COGNITIVE_RAG_API_KEY: ${COGNITIVE_RAG_API_KEY:-}
+    volumes:
+      - rag_data:/app/data
+    depends_on:
+      ollama:
+        condition: service_started
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    # GPU enablement is host/platform-specific; uncomment/configure the deploy block
+    # for a compatible Docker + NVIDIA setup.
+    restart: unless-stopped
+
+volumes:
+  rag_data:
+  ollama_data:
