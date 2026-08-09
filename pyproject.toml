@@ -31,7 +31,7 @@ dependencies = [
   "rich>=13.7,<15.0",
   # Keep the LCEL/memory APIs on the supported 0.3 line. The v1 migration is
   # intentionally explicit rather than silently accepting a breaking major update.
-  "langchain>=0.3.27,<1.0",
+  "langchain>=0.3.27,<2.0",
   "langchain-core>=0.3.78,<1.0",
   "langchain-community>=0.3.27,<0.4",
   "langchain-text-splitters>=0.3.11,<0.4",
