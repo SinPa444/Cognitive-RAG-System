@@ -28,7 +28,7 @@ dependencies = [
   "pydantic>=2.8,<3.0",
   "pydantic-settings>=2.6,<3.0",
   "typer>=0.12,<1.0",
-  "rich>=13.7,<15.0",
+  "rich>=13.7,<16.0",
   # Keep the LCEL/memory APIs on the supported 0.3 line. The v1 migration is
   # intentionally explicit rather than silently accepting a breaking major update.
   "langchain>=0.3.27,<1.0",
