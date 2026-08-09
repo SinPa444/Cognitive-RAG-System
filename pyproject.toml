@@ -62,7 +62,7 @@ rss = [
   "beautifulsoup4>=4.12,<5.0",
   "APScheduler>=3.10,<4.0",
 ]
-ollama = ["langchain-ollama>=0.3.10,<0.4"]
+ollama = ["langchain-ollama>=0.3.10,<1.2"]
 openai = ["langchain-openai>=0.3.35,<0.4"]
 anthropic = ["langchain-anthropic>=0.3.22,<0.4"]
 google = ["langchain-google-genai>=2.1.12,<3.0"]
@@ -77,7 +77,7 @@ local-hf = [
 ]
 unstructured = ["unstructured[all-docs]>=0.16,<1.0"]
 all-providers = [
-  "langchain-ollama>=0.3.10,<0.4",
+  "langchain-ollama>=0.3.10,<1.2",
   "langchain-openai>=0.3.35,<0.4",
   "langchain-anthropic>=0.3.22,<0.4",
   "langchain-google-genai>=2.1.12,<3.0",
